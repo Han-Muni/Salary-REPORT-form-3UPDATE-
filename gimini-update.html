@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biocoll Daily Report</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- html2canvas for taking screenshots -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-image: url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=2020&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        input:read-only { background-color: #8e94a0; }
+        .hidden { display: none; }
+        .main-container {
+            background-color: rgba(31, 41, 55, 0.9); /* bg-gray-800 with 90% opacity */
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 flex items-center justify-center min-h-screen p-4">
+
+    <!-- =========== Login Container =========== -->
+    <div id="login-section" class="main-container container mx-auto max-w-md my-10 p-8 rounded-2xl shadow-2xl">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white">Biocoll Daily Report</h1>
+        </div>
+        <form id="login-form" onsubmit="event.preventDefault(); handleLogin();">
+            <div class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-300 mb-1">Username</label>
+                    <input id="username" type="text" required class="w-full bg-gray-700 text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                    <input id="password" type="password" required class="w-full bg-gray-700 text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+            <div class="mt-8">
+                <button type="submit" id="login-button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-colors text-lg">
+                    Login
+                </button>
+            </div>
+            <p id="login-error" class="text-red-400 text-center mt-4 hidden"></p>
+        </form>
+    </div>
+
+    <!-- =========== Main Report Container =========== -->
+    <div id="report-section" class="hidden main-container container mx-auto max-w-4xl my-10 p-6 sm:p-8 rounded-2xl shadow-2xl">
+        
+        <div id="report-container">
+            <!-- Header with Logo, Title, and Logout Button -->
+            <div class="flex justify-between items-center text-center mb-8">
+                 <img src="https://i.imgur.com/5O1bQ5p.jpg" alt="Biocoll Neuro Care Logo" class="w-28 h-auto">
+                 <h1 class="text-4xl font-bold text-white">Daily Report</h1>
+                 <button onclick="handleLogout()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg">Logout</button>
+            </div>
+
+            <!-- User Information Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label for="codeDisplay" class="block text-sm font-medium text-gray-300 mb-1">Code</label>
+                    <input id="codeDisplay" readonly type="text" class="w-full bg-gray-700 text-white p-3 rounded-lg">
+                </div>
+                <div>
+                    <label for="nameField" class="block text-sm font-medium text-gray-300 mb-1">Name</label>
+                    <input id="nameField" readonly type="text" class="w-full bg-gray-700 text-white p-3 rounded-lg">
+                </div>
+            </div>
+
+            <!-- Doctor Entry Form -->
+            <div class="bg-gray-700 p-6 rounded-lg mb-8">
+                <h2 class="text-2xl font-semibold text-white mb-4">Add Doctor Visit</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="doctorSearch" class="block text-sm font-medium text-gray-300 mb-1">Doctor Name</label>
+                        <input id="doctorSearch" type="text" placeholder="Start typing doctor name..." list="doctorNames" class="w-full bg-gray-600 text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <datalist id="doctorNames">
+                            <option value="Dr Kyaw Swar"></option><option value="Dr Win Min Htun"></option><option value="Dr Aye Lin Aung"></option><option value="Dr Su Mon Chan Thar"></option><option value="Dr Aung Soe Paing"></option><option value="Dr Htet Myat Aung"></option><option value="Dr Ye Ye Khine"></option><option value="Dr Nug War War Min"></option><option value="Dr Aung Aung Moe"></option><option value="Dr Ko Ko Latt"></option><option value="Dr Pan Pyae"></option><option value="Dr Kyaw Thura"></option><option value="Dr Khine Sandar"></option><option value="Dr Lwin Lwin Kyi"></option><option value="Dr Mi Mi Sein Toe"></option><option value="Dr Zarli Win"></option><option value="Dr Sabal Htun"></option><option value="Dr Kyaw Sawr Htun"></option><option value="Dr Min Lin Zaw Oo"></option><option value="Dr Chit Kyi"></option><option value="Dr Kyaw Ko Ko Aung"></option><option value="Dr Tint Lwin"></option><option value="Dr Soe Mon Mon"></option><option value="Dr Yan Lin Aung"></option><option value="Dr Kyaw Sithu Htun"></option><option value="Dr Aung Ko Oo"></option><option value="Dr San San Aye"></option><option value="Dr Nan Long Khan"></option><option value="Dr Tin Myo Myo Aung"></option><option value="Dr Khin Khin Nawe"></option><option value="Dr Kay Thawe Myint"></option><option value="Dr Kaung Myat Shwe"></option>
+                        </datalist>
+                    </div>
+                    <div>
+                        <label for="specialtyField" class="block text-sm font-medium text-gray-300 mb-1">Specialty</label>
+                        <input id="specialtyField" type="text" placeholder="Auto-filled or enter manually" class="w-full bg-gray-600 text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <label for="noteField" class="block text-sm font-medium text-gray-300 mb-1">Special Note</label>
+                    <textarea id="noteField" rows="3" placeholder="Enter any special notes here..." class="w-full bg-gray-600 text-white p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+                <div class="mt-6 text-right">
+                    <button onclick="addDoctor()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Add Visit</button>
+                </div>
+            </div>
+
+            <!-- List of Added Doctors -->
+            <div id="doctorFields" class="space-y-3 mb-8"></div>
+
+            <!-- Auto-filled Information -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div>
+                    <label for="dateField" class="block text-sm font-medium text-gray-300 mb-1">Current Date</label>
+                    <input id="dateField" readonly type="text" class="w-full bg-gray-700 text-white p-3 rounded-lg">
+                </div>
+                <div>
+                    <label for="timeField" class="block text-sm font-medium text-gray-300 mb-1">Current Time</label>
+                    <input id="timeField" readonly type="text" class="w-full bg-gray-700 text-white p-3 rounded-lg">
+                </div>
+                <div class="md:col-span-3">
+                    <label for="locationField" class="block text-sm font-medium text-gray-300 mb-1">Live Location (Google Maps URL)</label>
+                    <input id="locationField" readonly type="text" class="w-full bg-gray-700 text-white p-3 rounded-lg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="text-center mt-8">
+            <button onclick="submitReport()" class="w-full md:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-10 rounded-lg transition-colors text-lg">Submit Report</button>
+        </div>
+        
+        <!-- Credit Footer -->
+        <p class="text-right text-lg text-indigo-300 mt-8 italic font-serif">~ Han Win Aung</p>
+    </div>
+
+<script>
+    let currentUser = null;
+    const addedDoctors = [];
+    let doctorCount = 0;
+
+    // Doctor specialty database
+    const doctorDatabase = {
+        "Dr Kyaw Swar": "SURG", "Dr Win Min Htun": "SURG", "Dr Aye Lin Aung": "SURG", "Dr Su Mon Chan Thar": "SURG", "Dr Aung Soe Paing": "SURG", "Dr Htet Myat Aung": "SURG", "Dr Ye Ye Khine": "URO", "Dr Nug War War Min": "URO", "Dr Aung Aung Moe": "URO", "Dr Ko Ko Latt": "URO", "Dr Pan Pyae": "URO", "Dr Kyaw Thura": "PHY", "Dr Khine Sandar": "PHY", "Dr Lwin Lwin Kyi": "PHY", "Dr Mi Mi Sein Toe": "PHY", "Dr Zarli Win": "PHY", "Dr Sabal Htun": "PHY", "Dr Kyaw Sawr Htun": "CHEST", "Dr Min Lin Zaw Oo": "REMATO", "Dr Chit Kyi": "GI", "Dr Kyaw Ko Ko Aung": "GI", "Dr Tint Lwin": "LIVER", "Dr Soe Mon Mon": "NEURO", "Dr Yan Lin Aung": "NEURO", "Dr Kyaw Sithu Htun": "NEURO", "Dr Aung Ko Oo": "CHEST", "Dr San San Aye": "DERMA", "Dr Nan Long Khan": "DERMA", "Dr Tin Myo Myo Aung": "PHSY", "Dr Khin Khin Nawe": "ONCO", "Dr Kay Thawe Myint": "ONCO", "Dr Kaung Myat Shwe": "ONCO"
+    };
+
+    // --- Authentication and UI Control ---
+
+    window.onload = () => {
+        const storedUser = sessionStorage.getItem('dailyReportUser');
+        if (storedUser) {
+            currentUser = JSON.parse(storedUser);
+            showReportView(currentUser);
+        } else {
+            showLoginView();
+        }
+    };
+
+    function showLoginView() {
+        document.getElementById('login-section').classList.remove('hidden');
+        document.getElementById('report-section').classList.add('hidden');
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+    }
+
+    function showReportView(user) {
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('report-section').classList.remove('hidden');
+        
+        // Populate user data
+        document.getElementById('codeDisplay').value = user.Code;
+        document.getElementById('nameField').value = user.Name;
+
+        // Populate dynamic fields
+        const now = new Date();
+        document.getElementById('dateField').value = getFormattedDate(now);
+        document.getElementById('timeField').value = now.toLocaleTimeString();
+        navigator.geolocation.getCurrentPosition(
+            pos => {
+                document.getElementById('locationField').value = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+            },
+            err => {
+                document.getElementById('locationField').value = 'Location access denied.';
+            }
+        );
+    }
+
+    async function handleLogin() {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const loginButton = document.getElementById('login-button');
+        const loginError = document.getElementById('login-error');
+
+        if (!username || !password) {
+            loginError.textContent = "Please enter both username and password.";
+            loginError.classList.remove('hidden');
+            return;
+        }
+
+        loginButton.textContent = 'Logging in...';
+        loginButton.disabled = true;
+        loginError.classList.add('hidden');
+
+        try {
+            const loginApiUrl = 'https://sheetdb.io/api/v1/r1ywcircztwoo';
+            const response = await fetch(loginApiUrl);
+            if (!response.ok) throw new Error('Could not fetch user data.');
+            
+            const users = await response.json();
+            const user = users.find(u => u.Username === username && u.Password === password);
+
+            if (user && user.STAUS === 'ON') {
+                if (!user.Code || String(user.Code).trim() === '') {
+                    loginError.textContent = 'Login successful, but your account is missing a user Code. Cannot submit reports.';
+                    loginError.classList.remove('hidden');
+                    return;
+                }
+                currentUser = user;
+                sessionStorage.setItem('dailyReportUser', JSON.stringify(user));
+                showReportView(user);
+            } else if (user && user.STAUS !== 'ON') {
+                loginError.textContent = 'Your account is inactive.';
+                loginError.classList.remove('hidden');
+            } else {
+                loginError.textContent = 'Invalid username or password.';
+                loginError.classList.remove('hidden');
+            }
+        } catch (error) {
+            console.error("Login error:", error);
+            loginError.textContent = 'Login failed. Please check your connection or API URL.';
+            loginError.classList.remove('hidden');
+        } finally {
+            loginButton.textContent = 'Login';
+            loginButton.disabled = false;
+        }
+    }
+
+    function handleLogout() {
+        sessionStorage.removeItem('dailyReportUser');
+        currentUser = null;
+        // Reset the entire form state
+        addedDoctors.length = 0;
+        doctorCount = 0;
+        document.getElementById('doctorFields').innerHTML = '';
+        showLoginView();
+    }
+
+    // --- Helper Function ---
+    function getFormattedDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
+
+
+    // --- Report Functionality ---
+
+    function addDoctor() {
+        if (!currentUser) {
+            alert("Session expired. Please log in again.");
+            handleLogout();
+            return;
+        }
+        if (doctorCount >= 15) {
+            alert("Maximum 15 doctors allowed per report.");
+            return;
+        }
+
+        const name = document.getElementById('doctorSearch').value;
+        const specialty = document.getElementById('specialtyField').value;
+        const note = document.getElementById('noteField').value;
+        const area = prompt("Enter Area Met:");
+        const now = new Date();
+
+        if (!name || !specialty || !area) {
+            alert("Please fill Doctor Name, Specialty, and Area Met.");
+            return;
+        }
+
+        const div = document.createElement('div');
+        div.className = 'doctor-entry bg-gray-700 p-4 rounded-lg flex justify-between items-center';
+        div.id = `doctor-${doctorCount}`;
+        div.innerHTML = `
+            <div>
+                <p class="font-bold text-white">Dr. ${name} <span class="font-normal text-sm text-gray-400">(${specialty})</span></p>
+                <p class="text-sm text-gray-300">Area: ${area} | Time: ${now.toLocaleTimeString()}</p>
+            </div>
+            <div>
+                <button onclick="editDoctor(${doctorCount})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-1 px-3 rounded-md text-sm mr-2">Edit</button>
+                <button onclick="removeDoctor(${doctorCount})" class="bg-red-600 hover:bg-red-700 text-white font-bold py-1 px-3 rounded-md text-sm">Remove</button>
+            </div>
+        `;
+        document.getElementById('doctorFields').appendChild(div);
+
+        addedDoctors[doctorCount] = {
+            CODE: currentUser.Code, 
+            NAME: currentUser.Name, 
+            DATE: getFormattedDate(now),
+            TIME: now.toLocaleTimeString(), 
+            DOCTOR_NAME: name, 
+            SPECIALTY: specialty,
+            AREA: area, 
+            NOTE: note, 
+            LOCATION: document.getElementById('locationField').value
+        };
+        doctorCount++;
+        document.getElementById('doctorSearch').value = '';
+        document.getElementById('specialtyField').value = '';
+        document.getElementById('noteField').value = '';
+    }
+
+    function editDoctor(index) {
+        const doc = addedDoctors[index];
+        if (!doc) return;
+        document.getElementById('doctorSearch').value = doc.DOCTOR_NAME;
+        document.getElementById('specialtyField').value = doc.SPECIALTY;
+        document.getElementById('noteField').value = doc.NOTE;
+        document.getElementById(`doctor-${index}`).remove();
+        addedDoctors[index] = null;
+    }
+
+    function removeDoctor(index) {
+        const div = document.getElementById(`doctor-${index}`);
+        if (div) div.remove();
+        addedDoctors[index] = null;
+    }
+
+    async function submitReport() {
+        const validDoctors = addedDoctors.filter(d => d !== null);
+        if (validDoctors.length === 0) {
+            alert("Please add at least one doctor visit.");
+            return;
+        }
+        if (!currentUser) {
+            alert("Session expired. Please log in again.");
+            handleLogout();
+            return;
+        }
+
+        // 1. Take screenshot
+        try {
+            const canvas = await html2canvas(document.getElementById("report-container"));
+            const link = document.createElement('a');
+            link.download = `daily_report_${currentUser.Code}_${new Date().toISOString().split('T')[0]}.jpg`;
+            link.href = canvas.toDataURL("image/jpeg", 0.9);
+            link.click();
+        } catch (err) {
+            alert("Failed to save report as JPG: " + err.message);
+            return;
+        }
+
+        // 2. Submit data to the correct sheet
+        const payload = { data: validDoctors };
+        const sheetCode = String(currentUser.Code).trim();
+        const submissionApiUrl = 'https://sheetdb.io/api/v1/r1ywcircztwoo';
+        const endpoint = `${submissionApiUrl}?sheet=${sheetCode}`;
+        
+        console.log("Attempting to submit to endpoint:", endpoint);
+        console.log("Payload being sent:", JSON.stringify(payload, null, 2));
+
+        try {
+            const res = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                const errorData = await res.json();
+                const errorMessage = errorData.error || "Submission to database failed";
+                throw new Error(`${errorMessage}. Please ensure a sheet named '${sheetCode}' exists and has the correct permissions (Anyone with the link -> Editor).`);
+            }
+            alert(`Successfully submitted ${validDoctors.length} doctor visit(s).`);
+            // Reset form fields but keep user logged in
+            addedDoctors.length = 0;
+            doctorCount = 0;
+            document.getElementById('doctorFields').innerHTML = '';
+        } catch (e) {
+            alert("Error during submission: " + e.message);
+            console.error("Submission failed for endpoint:", endpoint);
+        }
+    }
+
+    document.getElementById('doctorSearch').addEventListener('input', () => {
+        const name = document.getElementById('doctorSearch').value.trim();
+        document.getElementById('specialtyField').value = doctorDatabase[name] || '';
+    });
+</script>
+
+</body>
+</html>
